@@ -1,0 +1,109 @@
+# ESP32 Gamepad Drone
+
+**An experimental ESP32-based quadcopter designed for wireless control using a wired PS5-style gaming controller.**
+
+This project brings together embedded systems, wireless communication, motion sensing, and flight control in a modular drone platform.
+
+---
+
+## Overview
+
+The system consists of two main units.
+
+- **Ground Controller** — An ESP32-S3 reads inputs from a wired USB gaming controller and transmits control data wirelessly.
+- **Flight Controller** — An onboard ESP32 receives control data and uses motion sensor feedback to manage the drone's flight behavior.
+
+The project is designed for learning and experimentation with embedded robotics.
+
+## Features
+
+- Wired PS5-style gamepad input
+- Wireless communication between ground and onboard units
+- IMU-based motion sensing
+- Flight stabilization
+- Modular firmware architecture
+- Battery monitoring and signal-loss protection planned
+
+## System Architecture
+
+```text
+┌──────────────────────┐
+│ Wired USB Gamepad    │
+└──────────┬───────────┘
+           │ USB
+┌──────────▼───────────┐
+│ Ground ESP32-S3      │
+└──────────┬───────────┘
+           │ Wireless link
+┌──────────▼───────────┐
+│ Onboard ESP32        │◄──── IMU Sensor
+└──────────┬───────────┘
+           │
+┌──────────▼───────────┐
+│ Motor Controllers    │
+└──────────────────────┘
+```
+
+## Hardware Requirements
+
+| Component | Quantity | Purpose |
+|---|---:|---|
+| ESP32-S3 development board | 1 | USB gamepad input |
+| ESP32 development board | 1 | Onboard processing |
+| Wired PS5-style controller | 1 | User input |
+| USB host adapter | 1 | Controller connection, if required |
+| IMU sensor | 1 | Motion measurement |
+| Quadcopter frame | 1 | Structural support |
+| Brushless motors | 4 | Propulsion |
+| Electronic speed controllers | 4 | Motor control |
+| Propellers | 4 | Lift |
+| LiPo battery | 1 | Power supply |
+| LiPo balance charger | 1 | Battery charging |
+| Voltage regulator | 1 | Regulated power |
+| Power distribution board | As required | Power distribution |
+| Wires and mounting hardware | As required | Electrical and mechanical support |
+
+## Software Requirements
+
+- Arduino IDE or PlatformIO
+- ESP32 Arduino Core
+- Compatible USB HID host support
+- IMU sensor library
+- Flight stabilization software
+
+## Repository Structure
+
+```text
+ESP32-Gamepad-Drone/
+├── firmware/
+│   ├── ground-controller/
+│   └── flight-controller/
+├── docs/
+│   └── READ.txt
+├── hardware/
+├── images/
+└── README.md
+```
+
+## Project Status
+
+**Under development**
+
+- [x] Verify USB gamepad compatibility
+- [x] Develop wireless communication
+- [x] Integrate IMU sensing
+- [x] Validate stabilization
+- [ ] Verify failsafe behavior
+- [ ] Complete controlled testing
+
+## Safety
+
+This is an experimental robotics project. Perform initial electronics and firmware checks with propellers removed. Verify power compatibility, communication reliability, and failsafe behavior before any flight testing. Follow applicable local drone regulations.
+
+## Documentation
+
+See [docs/READ.txt](docs/READ.txt) for an explanation of the system, hardware, software, and project terminology.
+
+## Contributing
+
+Issues, documentation improvements, and code contributions are welcome.
